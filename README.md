@@ -106,7 +106,11 @@ This publishes the **info site** (home, join guide, rules). Chat needs Option B 
 
 ### Option B — Full chat + AI on Render (free tier)
 
-[`render.yaml`](render.yaml) is included, so deployment is mostly clicks:
+[`render.yaml`](render.yaml) is included, so deployment is mostly clicks.
+
+**Quick link:** <https://render.com/deploy?repo=https://github.com/Omverma99/Omverma99>
+
+Or manually:
 
 1. Push this repo to GitHub.
 2. Go to <https://dashboard.render.com> → **New +** → **Blueprint**.
@@ -117,6 +121,10 @@ This publishes the **info site** (home, join guide, rules). Chat needs Option B 
 5. Click **Apply**. When the deploy finishes, open the Render URL and share it + the code with your friends.
 
 > Free Render services sleep after inactivity. The first visit after sleep takes ~30–60 seconds to wake — normal for free hosting.
+
+**One URL for everything (simplest):** Render serves the whole site from `server.js`, so just share the Render URL — the home page, join guide and chat all work there. You don't even need GitHub Pages.
+
+**Using GitHub Pages for the site + Render only for chat:** deploy Render first, copy its URL (e.g. `https://omverma-crew.onrender.com`), then put it in [`docs/config.js`](docs/config.js) → `chatServerUrl`, commit and push. The Pages chat will connect to Render. Make sure `CREW_CODE` on Render matches the code friends type.
 
 Any other Node host works too (Railway, Fly.io, a VPS): start command `node server.js`, and set the environment variables above.
 

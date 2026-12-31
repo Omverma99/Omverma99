@@ -155,7 +155,11 @@
     if (joinBtn) { joinBtn.disabled = true; joinBtn.textContent = "Joining…"; }
     setConn("connecting", "Connecting…");
 
-    socket = window.io({
+    // Empty -> same origin (server.js serves the page). Set chatServerUrl in
+    // config.js when the static site and chat server are hosted separately.
+    var socketUrl = (CFG.chatServerUrl || "").trim().replace(/\/+$/, "");
+
+    socket = window.io(socketUrl || undefined, {
       auth: { name: name, code: code },
       transports: ["websocket", "polling"],
       reconnection: true,

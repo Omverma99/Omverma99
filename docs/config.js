@@ -20,6 +20,13 @@ window.CREW_CONFIG = {
      this file. Don't put secrets on the page. See README.md for real privacy. */
   accessCode: "omverma",
 
+  /* Where the chat server (server.js) lives.
+     - Leave as "" when the whole site is served by server.js (e.g. Render) —
+       the chat then connects to the same address automatically.
+     - If the website is hosted on GitHub Pages but chat runs on Render,
+       put the Render URL here, e.g. "https://omverma-crew.onrender.com". */
+  chatServerUrl: "",
+
   /* Your Minecraft server */
   server: {
     name: "Omverma44",
