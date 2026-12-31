@@ -1,0 +1,33 @@
+# Render blueprint for the Omverma Crew website + chat server.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# How to use:
+#   1. Push this repo to GitHub (it already contains this file).
+#   2. On https://dashboard.render.com choose "New +" -> "Blueprint".
+#   3. Pick the Omverma99/Omverma99 repo. Render reads this file.
+#   4. Fill in CREW_CODE and AI_API_KEY when prompted, then Apply.
+#
+# This runs ONLY the website + chat server. Your Minecraft AFK bot
+# (index.js / Procfile worker) keeps running wherever it runs today.
+
+services:
+  - type: web
+    name: omverma-crew
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CREW_CODE
+        sync: false
+      - key: CREW_NAME
+        value: "Omverma Crew"
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: "https://api.groq.com/openai/v1"
+      - key: AI_MODEL
+        value: ""

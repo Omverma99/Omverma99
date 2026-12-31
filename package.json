@@ -4,13 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "server": "node server.js",
+    "web": "node server.js"
   },
   "author": "MannuG",
   "license": "ISC",
   "dependencies": {
     "config": "^3.3.3",
+    "express": "^4.22.3",
     "fs": "0.0.1-security",
-    "mineflayer": "^2.37.1"
+    "mineflayer": "^2.37.1",
+    "socket.io": "^4.8.4"
   }
 }

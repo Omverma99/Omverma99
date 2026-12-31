@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Crew Chat — Omverma Crew</title>
+  <meta name="description" content="The private crew chat: talk with friends in the crew lounge or ask the AI buddy anything." />
+  <meta name="theme-color" content="#070a14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2338e1ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 13 49 22.5v19L32 51 15 41.5v-19L32 13Z' fill='white' opacity='.95'/%3E%3Cpath d='M15 22.5 32 32l17-9.5L32 13 15 22.5Z' fill='%23d7f0ff'/%3E%3Cpath d='M32 32v19l17-9.5v-19L32 32Z' fill='%23a5dcff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body class="chat-body">
+
+  <!-- Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- Join overlay -->
+  <div class="chat-join" id="joinOverlay">
+    <form class="chat-join-card glass-strong" id="joinForm" autocomplete="off">
+      <a class="chat-join-home" href="index.html" aria-label="Back to the crew site">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to site
+      </a>
+      <div class="gate-logo">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 8.5A3.5 3.5 0 0 1 8.5 5h15A3.5 3.5 0 0 1 27 8.5v9a3.5 3.5 0 0 1-3.5 3.5H14l-6.2 5.2c-.8.7-2 .1-2-1V8.5Z" fill="currentColor" opacity=".92"/>
+          <circle cx="11.5" cy="13" r="1.7" fill="#0b0f1f"/>
+          <circle cx="16" cy="13" r="1.7" fill="#0b0f1f"/>
+          <circle cx="20.5" cy="13" r="1.7" fill="#0b0f1f"/>
+        </svg>
+      </div>
+      <h2 class="gate-title">Enter the crew chat</h2>
+      <p class="gate-sub">Same nickname and crew code as the site. Friends only. 💜</p>
+
+      <label class="chat-field-label" for="joinName">Your nickname</label>
+      <input class="text-input" id="joinName" type="text" maxlength="20" placeholder="e.g. Mannu" autocomplete="off" />
+
+      <label class="chat-field-label" for="joinCode">Crew code</label>
+      <input class="text-input" id="joinCode" type="password" maxlength="64" placeholder="Secret crew code" autocomplete="off" />
+
+      <p class="field-error" id="joinError" hidden></p>
+
+      <button class="btn btn-primary btn-block btn-lg" type="submit" id="joinBtn">
+        Join chat
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="gate-foot" id="joinFoot">Your nickname is saved only in this browser.</p>
+    </form>
+  </div>
+
+  <!-- Chat app -->
+  <div class="chat-app" id="chatApp" hidden>
+
+    <!-- Top bar (mobile + desktop) -->
+    <header class="chat-topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3 28 9.5 16 16 4 9.5 16 3Z" fill="currentColor" opacity=".95"/>
+            <path d="M4 9.5 16 16v13L4 22.5v-13Z" fill="currentColor" opacity=".55"/>
+            <path d="M28 9.5 16 16v13l12-6.5v-13Z" fill="currentColor" opacity=".3"/>
+          </svg>
+        </span>
+        <span class="brand-name" data-config="crewName">Omverma Crew</span>
+      </a>
+
+      <div class="chat-top-actions">
+        <span class="conn-pill is-connecting" id="connPill">
+          <span class="dot"></span><span id="connText">Connecting…</span>
+        </span>
+        <a class="icon-btn" href="index.html" title="Back to the crew site" aria-label="Back to site">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-4v-4H8v4H4a1 1 0 0 1-1-1V9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="chat-shell">
+
+      <!-- Sidebar -->
+      <aside class="chat-sidebar" id="sidebar">
+        <nav class="room-list" aria-label="Chat rooms">
+          <button class="room-item active" type="button" data-room="crew">
+            <span class="room-ico">💬</span>
+            <span class="room-meta">
+              <b>Crew Lounge</b>
+              <small>Everyone · group chat</small>
+            </span>
+            <span class="room-count" id="roomCount">0</span>
+          </button>
+          <button class="room-item" type="button" data-room="ai">
+            <span class="room-ico room-ico-ai">✨</span>
+            <span class="room-meta">
+              <b>AI Buddy</b>
+              <small>Private AI chat</small>
+            </span>
+            <span class="room-ai-dot" title="AI online"></span>
+          </button>
+        </nav>
+
+        <div class="online-block">
+          <p class="online-title">Online now · <span id="onlineCount">0</span></p>
+          <ul class="online-list" id="onlineList"></ul>
+        </div>
+
+        <div class="sidebar-foot">
+          <a href="index.html#join">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 6v5c0 4.2 2.9 6.8 7 7 4.1-.2 7-2.8 7-7V6l-7-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            How to join the Minecraft server
+          </a>
+          <button type="button" class="sidebar-lock" id="leaveBtn">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Lock chat
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main column -->
+      <main class="chat-main">
+        <div class="chat-room-head">
+          <div class="chat-room-titles">
+            <h1 id="roomTitle">Crew Lounge</h1>
+            <p id="roomDesc">The whole crew is here. Be kind, have fun.</p>
+          </div>
+          <div class="online-avatars" id="onlineAvatars" aria-hidden="true"></div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <div class="typing-bar" id="typingBar" hidden>
+          <span class="typing-dots"><i></i><i></i><i></i></span>
+          <span id="typingText">Someone is typing…</span>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <button class="composer-ai" id="aiMentionBtn" type="button" title="Ask AI Buddy in the crew chat (@ai)">
+            <span>✨</span><em>@ai</em>
+          </button>
+          <input
+            class="composer-input"
+            id="msgInput"
+            type="text"
+            maxlength="600"
+            placeholder="Message the crew…"
+            aria-label="Message text"
+          />
+          <button class="composer-send" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-6 16-3.2-6.4L4 12Z" fill="currentColor" opacity=".95"/><path d="M10.8 13.6 20 4" stroke="#0b0f1f" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+        <p class="composer-hint" id="composerHint">
+          Tip: start a crew message with <code>@ai</code> to ask the AI · messages are stored on the crew server
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Socket.IO client: same-origin when served by server.js, CDN fallback for static hosting -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script>window.io || document.write('<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"><\/script>');</script>
+  <script src="config.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Chat server runtime data (message history is written here)
+data/
+
+# Secrets / local environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
